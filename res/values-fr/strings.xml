@@ -18,7 +18,7 @@
     <string name="info">Informations</string>
     <string name="more">More</string>
     <string name="none">None</string>
-    <string name="on">Activé</string>
+    <string name="on">Activées</string>
     <string name="off">Désactivées</string>
     <string name="unknown">Inconnu</string>
     <!-- Navigation Sections -->
@@ -147,8 +147,9 @@
     <string name="wallpaper_colors_and_themes">Wallpaper colors &amp; themes</string>
     <!-- Colors Screen -->
     <string name="about_color_customization_title">About Color Customization</string>
-    <string name="about_color_customization_desc">    Color changes apply system-wide to all apps that support Material You theming.
-    \nAdjusting these colors may affect the appearance of apps across your device.
+    <string name="about_color_customization_desc">
+    Les changements de couleur s\'appliquent sur l\'ensemble du système à toutes les applications qui prennent en charge la personnalisation Material You.
+    \nAjuster ces couleurs pourrait impacter l\'apparence des applications sur votre appareil.
     </string>
     <string name="automatic">Automatic</string>
     <string name="brightness">Brightness</string>
@@ -163,7 +164,8 @@
     <string name="custom">Personnalisé</string>
     <string name="custom_seed_color_title">Custom Seed Color</string>
     <string name="customize_palette_title">Customize Your Palette</string>
-    <string name="customize_palette_description">        Personalize your device with colors that match your style
+    <string name="customize_palette_description">
+        Personnalisez votre appareil avec des couleurs adaptées à votre style
     </string>
     <string name="fidelity_title">Fidelity</string>
     <string name="fidelity_desc">Enable fidelity feature for color tones</string>
