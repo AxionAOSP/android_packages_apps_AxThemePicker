@@ -104,7 +104,7 @@
     <string name="effect_magic_portrait_description">Shaped frame with color background around your subject</string>
     <!-- Weather Config -->
     <string name="weather_type_label">Weather Type</string>
-    <string name="weather_type_auto">Auto</string>
+    <string name="weather_type_auto">Automatique</string>
     <string name="weather_type_rain">Rain</string>
     <string name="weather_type_snow">Snow</string>
     <string name="weather_type_fog">Fog</string>
@@ -116,7 +116,7 @@
     <string name="portrait_color_label">Background Color</string>
     <string name="portrait_shape_oval">Oval</string>
     <string name="portrait_shape_square">Carré</string>
-    <string name="portrait_shape_arch">Arc</string>
+    <string name="portrait_shape_arch">Arche</string>
     <string name="portrait_shape_clover">Clover</string>
     <string name="portrait_shape_flower">Flower</string>
     <string name="portrait_brightness_label">Brightness</string>
@@ -233,7 +233,7 @@
     <string name="clock_date_below">Below</string>
     <string name="clock_info_display">Info Display</string>
     <string name="clock_info_sources">Shown in Auto</string>
-    <string name="clock_info_auto">Auto</string>
+    <string name="clock_info_auto">Automatique</string>
     <string name="clock_info_date">Date</string>
     <string name="clock_info_media">Media</string>
     <string name="clock_info_smartspace">Smartspace</string>
