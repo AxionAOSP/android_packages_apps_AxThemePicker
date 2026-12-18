@@ -2,79 +2,79 @@
 <resources>
     <string name="app_name">Axion ThemePicker</string>
     <!-- Common Actions -->
-    <string name="apply">Apply</string>
-    <string name="applied">Applied</string>
+    <string name="apply">Appliquer</string>
+    <string name="applied">Appliqué</string>
     <string name="back">Retour</string>
     <string name="cancel">Annuler</string>
     <string name="close">Fermer</string>
-    <string name="confirm">Confirm</string>
+    <string name="confirm">Confirmer</string>
     <string name="edit">Modifier</string>
-    <string name="later">Later</string>
-    <string name="no">No</string>
-    <string name="reset">Reset</string>
+    <string name="later">Plus tard</string>
+    <string name="no">Non</string>
+    <string name="reset">Réinitialiser</string>
     <string name="undo">Annuler</string>
-    <string name="yes">Yes</string>
+    <string name="yes">Oui</string>
     <!-- Common Labels -->
     <string name="info">Informations</string>
-    <string name="more">More</string>
-    <string name="none">None</string>
+    <string name="more">Plus</string>
+    <string name="none">Aucun</string>
     <string name="on">Activées</string>
     <string name="off">Désactivées</string>
     <string name="unknown">Inconnu</string>
     <!-- Navigation Sections -->
     <!-- Navigation Tabs -->
-    <string name="nav_wallpaper">Wallpaper</string>
+    <string name="nav_wallpaper">Fond d\'écran</string>
     <string name="nav_style">Style</string>
-    <string name="nav_lockscreen">Lock screen</string>
-    <string name="colors">Colors</string>
-    <string name="fonts">Fonts</string>
-    <string name="shortcuts">Shortcuts</string>
+    <string name="nav_lockscreen">Écran de verrouillage</string>
+    <string name="colors">Couleurs</string>
+    <string name="fonts">Polices</string>
+    <string name="shortcuts">Raccourcis</string>
     <string name="widgets">Widgets</string>
     <string name="add_widgets">Add widgets</string>
     <!-- Wallpaper Section -->
-    <string name="current_wallpaper">Current wallpaper</string>
-    <string name="customize_to_match_your_style">Customize to match your style</string>
-    <string name="discover_new_wallpapers">Discover new wallpapers</string>
-    <string name="explore">Explore</string>
-    <string name="featured">Featured</string>
-    <string name="curated_wallpapers_for_you">Curated wallpapers for you</string>
-    <string name="make_it_yours">Make it yours</string>
+    <string name="current_wallpaper">Fond d\'écran actuel</string>
+    <string name="customize_to_match_your_style">Personnalisez pour correspondre à votre style</string>
+    <string name="discover_new_wallpapers">Découvrez de nouveaux fonds d\'écran</string>
+    <string name="explore">Explorer</string>
+    <string name="featured">En vedette</string>
+    <string name="curated_wallpapers_for_you">Fonds d\'écrans sélectionnés pour vous</string>
+    <string name="make_it_yours">Personnalisez-le</string>
     <string name="photos">Photos</string>
-    <string name="walls">Walls</string>
-    <string name="wallpaper">Wallpaper</string>
-    <string name="wallpaper_photo">Wallpaper Photo</string>
-    <string name="your_wallpaper">Your Wallpaper</string>
+    <string name="walls">Fonds</string>
+    <string name="wallpaper">Fond d\'écran</string>
+    <string name="wallpaper_photo">Photo du fond d\'écran</string>
+    <string name="your_wallpaper">Votre fond d\'écran</string>
     <!-- Wallpaper Gallery -->
-    <string name="customize_active_wallpaper">Customize your active wallpaper</string>
-    <string name="edit_current_wallpaper">Edit Current Wallpaper</string>
+    <string name="customize_active_wallpaper">Personnalisez votre fond d\'écran actif</string>
+    <string name="edit_current_wallpaper">Modifier le fond d\'écran actuel</string>
     <string name="header_collections">Collections</string>
-    <string name="header_wallpaper_gallery">Wallpaper Gallery</string>
-    <string name="latest_wallpapers">Latest Wallpapers</string>
-    <string name="live_wallpapers">Live Wallpapers</string>
-    <string name="more_wallpapers">More wallpapers</string>
-    <string name="my_photos">My Photos</string>
-    <string name="recently_added_designs">Recently added designs</string>
-    <string name="view_all">View All</string>
+    <string name="header_wallpaper_gallery">Galerie de fonds d\'écran</string>
+    <string name="latest_wallpapers">Derniers fonds d\'écran</string>
+    <string name="live_wallpapers">Fonds d\'écran animés</string>
+    <string name="more_wallpapers">Plus de fonds d\'écran</string>
+    <string name="my_photos">Mes photos</string>
+    <string name="recently_added_designs">Designs récemment ajoutés</string>
+    <string name="view_all">Voir tout</string>
     <plurals name="curated_categories">
-        <item quantity="one">%d curated category</item>
-        <item quantity="other">%d curated categories</item>
+        <item quantity="one">%d catégorie sélectionnée</item>
+        <item quantity="other">%d catégories sélectionnées</item>
     </plurals>
     <plurals name="wallpaper_count">
-        <item quantity="one">%d wallpaper</item>
-        <item quantity="other">%d wallpapers</item>
+        <item quantity="one">%d fond d’écran</item>
+        <item quantity="other">%d fonds d\'écran</item>
     </plurals>
     <!-- Wallpaper Apply -->
-    <string name="atmosphere">Atmosphere</string>
-    <string name="glass">Glass</string>
-    <string name="home_screen">Home screen</string>
-    <string name="lock_screen_label">Lock screen</string>
-    <string name="pinch_to_crop">Pinch to crop</string>
-    <string name="select_at_least_one">Select at least one</string>
+    <string name="atmosphere">Atmosphère</string>
+    <string name="glass">Verre</string>
+    <string name="home_screen">Écran d\'accueil</string>
+    <string name="lock_screen_label">Écran de verrouillage</string>
+    <string name="pinch_to_crop">Pincez pour recadrer</string>
+    <string name="select_at_least_one">Sélectionnez au moins un élément</string>
     <string name="set_lockscreen_wallpaper">Set lockscreen wallpaper</string>
-    <string name="set_wallpaper">Set wallpaper</string>
+    <string name="set_wallpaper">Définir le fond d\'écran</string>
     <string name="set_wallpaper_on">Set wallpaper on</string>
     <string name="home_lock_both">Both</string>
-    <string name="wallpaper_info">Wallpaper info</string>
+    <string name="wallpaper_info">Informations sur le fond d\'écran</string>
     <string name="wallpaper_fill_mode">Fill</string>
     <string name="wallpaper_fit_mode">Fit</string>
     <string name="wallpaper_zoom_title">Wallpaper zoom</string>
@@ -82,11 +82,11 @@
     <!-- Effects -->
     <string name="wallpaper_effects_title">Effects</string>
     <string name="wallpaper_effects_description">Add visual effects to your wallpaper</string>
-    <string name="effect_none">None</string>
+    <string name="effect_none">Aucun</string>
     <string name="effect_none_description">No effect applied</string>
-    <string name="effect_atmosphere">Atmosphere</string>
+    <string name="effect_atmosphere">Atmosphère</string>
     <string name="effect_atmosphere_description">Dreamy blur with dynamic color blobs</string>
-    <string name="effect_glass">Glass</string>
+    <string name="effect_glass">Verre</string>
     <string name="effect_glass_description">Ribbed glass distortion effect</string>
     <string name="effect_preview">Effect Preview</string>
     <string name="effect_apply">Apply Effect</string>
@@ -123,9 +123,9 @@
     <!-- Effect Tabs -->
     <string name="tab_shape">Shape</string>
     <string name="tab_weather">Weather</string>
-    <string name="tab_atmosphere">Atmosphere</string>
+    <string name="tab_atmosphere">Atmosphère</string>
     <string name="tab_cinematic">Cinematic</string>
-    <string name="tab_glass">Glass</string>
+    <string name="tab_glass">Verre</string>
     <string name="effect_cinematic">Cinematic</string>
     <string name="effect_cinematic_description">Depth-based 3D parallax with gyroscope tracking</string>
     <string name="effect_remove">Remove effect</string>
@@ -156,7 +156,7 @@
     <string name="chroma_boost_title">Chroma Boost</string>
     <string name="choose_seed_color">Choose Seed Color</string>
     <string name="color_picker">Color Picker</string>
-    <string name="colors_title">Colors</string>
+    <string name="colors_title">Couleurs</string>
     <string name="contrast_high">High</string>
     <string name="contrast_level_title">Contrast Level</string>
     <string name="contrast_low">Low</string>
@@ -210,7 +210,7 @@
     <string name="toast_invalid_font_file">Invalid font file</string>
     <!-- Lockscreen Section -->
     <string name="add_affordance">Add affordance</string>
-    <string name="affordance_none">None</string>
+    <string name="affordance_none">Aucun</string>
     <string name="add_information_at_a_glance">Add information at a glance</string>
     <string name="camera">Camera</string>
     <string name="choose_your_time_format">Choose your time format</string>
