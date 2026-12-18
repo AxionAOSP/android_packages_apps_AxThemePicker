@@ -219,7 +219,7 @@
     <string name="clock_style">Clock Style</string>
     <string name="clock_face_style">Face Style</string>
     <string name="clock_size">Clock Size</string>
-    <string name="clock_size_default">Default</string>
+    <string name="clock_size_default">Par défaut</string>
     <string name="clock_size_large">Large</string>
     <string name="reset_clock">Reset clock</string>
     <string name="reset_clock_size">Reset size</string>
