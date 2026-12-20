@@ -18,6 +18,7 @@
 
 package com.android.axion.themepicker.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -73,25 +74,30 @@ fun CommonBottomSheet(
         val screenHeightPx = with(density) { maxHeight.toPx() }
         val sheetHeightPx = screenHeightPx * heightFraction
 
-        val offsetY = remember { Animatable(sheetHeightPx + 50f) }
-        var isDismissing by remember { mutableStateOf(false) }
+        val hiddenOffsetPx = sheetHeightPx + 50f
+        val offsetY = remember { Animatable(hiddenOffsetPx) }
+        val sheetDismissSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val currentOnDismiss by rememberUpdatedState(onDismiss)
         val currentOnOffsetChanged by rememberUpdatedState(onOffsetChanged)
 
-        LaunchedEffect(sheetHeightPx) {
+        BackHandler(enabled = visible) { currentOnDismiss() }
+
+        LaunchedEffect(hiddenOffsetPx) {
+            if (!visible && !offsetY.isRunning) {
+                offsetY.snapTo(hiddenOffsetPx)
+            }
             snapshotFlow { offsetY.value }
-                .collect { value -> currentOnOffsetChanged?.invoke(value, sheetHeightPx + 50f) }
+                .collect { value -> currentOnOffsetChanged?.invoke(value, hiddenOffsetPx) }
         }
 
-        LaunchedEffect(visible) {
+        LaunchedEffect(visible, hiddenOffsetPx) {
             if (visible) {
-                isDismissing = false
+                if (offsetY.value > hiddenOffsetPx) {
+                    offsetY.snapTo(hiddenOffsetPx)
+                }
                 offsetY.animateTo(targetValue = 0f, animationSpec = sheetSpatialSpec)
             } else {
-                offsetY.animateTo(
-                    targetValue = sheetHeightPx + 50f,
-                    animationSpec = sheetSpatialSpec,
-                )
+                offsetY.animateTo(targetValue = hiddenOffsetPx, animationSpec = sheetDismissSpec)
             }
         }
 
@@ -102,26 +108,20 @@ fun CommonBottomSheet(
                 label = "BackdropAlpha",
             )
 
-        if (visible || offsetY.value < sheetHeightPx) {
+        if (visible || offsetY.value < sheetHeightPx - 1f) {
             Box(
                 modifier =
                     Modifier.fillMaxSize()
                         .background(colors.scrim.copy(alpha = backdropAlpha))
-                        .pointerInput(sheetHeightPx) {
-                            detectTapGestures(
-                                onTap = {
-                                    if (isDismissing) return@detectTapGestures
-                                    isDismissing = true
-                                    coroutineScope.launch {
-                                        offsetY.animateTo(
-                                            targetValue = sheetHeightPx + 50f,
-                                            animationSpec = sheetSpatialSpec,
-                                        )
-                                        currentOnDismiss()
-                                    }
+                        .then(
+                            if (visible) {
+                                Modifier.pointerInput(Unit) {
+                                    detectTapGestures(onTap = { currentOnDismiss() })
                                 }
-                            )
-                        },
+                            } else {
+                                Modifier
+                            }
+                        ),
                 contentAlignment = Alignment.BottomCenter,
             ) {
                 val sheetShape =
@@ -136,31 +136,38 @@ fun CommonBottomSheet(
                             .graphicsLayer { translationY = offsetY.value }
                             .background(surfaceColor ?: colors.surface, sheetShape)
                             .clip(sheetShape)
-                            .pointerInput(sheetHeightPx) {
-                                detectVerticalDragGestures(
-                                    onVerticalDrag = { _, dragAmount ->
-                                        val newOffset =
-                                            (offsetY.value + dragAmount).coerceAtLeast(0f)
-                                        coroutineScope.launch { offsetY.snapTo(newOffset) }
-                                    },
-                                    onDragEnd = {
-                                        coroutineScope.launch {
-                                            if (offsetY.value > sheetHeightPx * 0.25f) {
-                                                offsetY.animateTo(
-                                                    targetValue = sheetHeightPx + 50f,
-                                                    animationSpec = sheetSpatialSpec,
-                                                )
-                                                currentOnDismiss()
-                                            } else {
-                                                offsetY.animateTo(
-                                                    targetValue = 0f,
-                                                    animationSpec = sheetSpatialSpec,
-                                                )
-                                            }
+                            .then(
+                                if (visible) {
+                                    Modifier.pointerInput(Unit) { detectTapGestures(onTap = {}) }
+                                        .pointerInput(sheetHeightPx) {
+                                            detectVerticalDragGestures(
+                                                onVerticalDrag = { _, dragAmount ->
+                                                    val newOffset =
+                                                        (offsetY.value + dragAmount).coerceAtLeast(
+                                                            0f
+                                                        )
+                                                    coroutineScope.launch {
+                                                        offsetY.snapTo(newOffset)
+                                                    }
+                                                },
+                                                onDragEnd = {
+                                                    if (offsetY.value > sheetHeightPx * 0.25f) {
+                                                        currentOnDismiss()
+                                                    } else {
+                                                        coroutineScope.launch {
+                                                            offsetY.animateTo(
+                                                                targetValue = 0f,
+                                                                animationSpec = sheetSpatialSpec,
+                                                            )
+                                                        }
+                                                    }
+                                                },
+                                            )
                                         }
-                                    },
-                                )
-                            }
+                                } else {
+                                    Modifier
+                                }
+                            )
                 ) {
                     Column(
                         modifier = Modifier.fillMaxSize().padding(top = SheetDimens.SheetTopPadding)

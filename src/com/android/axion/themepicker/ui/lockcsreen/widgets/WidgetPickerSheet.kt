@@ -21,6 +21,7 @@ package com.android.axion.themepicker.ui.lockscreen.widgets
 import android.appwidget.AppWidgetProviderInfo
 import android.widget.RemoteViews
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -49,6 +50,8 @@ import androidx.compose.ui.unit.*
 import androidx.compose.ui.viewinterop.AndroidView
 import com.android.axion.themepicker.R
 import com.android.axion.themepicker.ui.components.CommonBottomSheet
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun WidgetPickerBottomSheet(
@@ -64,7 +67,12 @@ fun WidgetPickerBottomSheet(
     var searchQuery by remember { mutableStateOf("") }
     var expandedPackage by remember { mutableStateOf<String?>(null) }
 
-    val allGroups = remember { getGroupedWidgetProviders(context) }
+    val allGroups by
+        produceState(emptyList(), visible) {
+            if (visible && value.isEmpty()) {
+                value = withContext(Dispatchers.IO) { getGroupedWidgetProviders(context) }
+            }
+        }
     val filteredGroups by
         remember(searchQuery, allGroups) {
             derivedStateOf {
@@ -89,6 +97,7 @@ fun WidgetPickerBottomSheet(
             onDismiss()
         },
     ) {
+        BackHandler(enabled = visible && selectedProvider != null) { selectedProvider = null }
         AnimatedContent(
             targetState = selectedProvider,
             transitionSpec = {

@@ -43,6 +43,7 @@ import androidx.compose.material.icons.filled.Photo
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
@@ -77,11 +78,18 @@ fun LockscreenPreview(
     wallpaperBitmap: Bitmap? = null,
     modifier: Modifier = Modifier,
     entryPoint: EntryPoint = EntryPoint.DEFAULT,
+    onEntryPointConsumed: (() -> Unit)? = null,
     onEditWallpaper: (() -> Unit)? = null,
     onChangeWallpaper: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
-    val wallpaper = wallpaperBitmap ?: getCurrentWallpaperBitmap(context, false) ?: return
+    val fallbackWallpaper by
+        produceState<Bitmap?>(null, wallpaperBitmap == null) {
+            if (wallpaperBitmap == null) {
+                value = withContext(Dispatchers.IO) { getCurrentWallpaperBitmap(context, false) }
+            }
+        }
+    val wallpaper = wallpaperBitmap ?: fallbackWallpaper ?: return
 
     val isRegionDark by
         produceState(true, wallpaper) {
@@ -212,28 +220,29 @@ fun LockscreenPreview(
         launch { AffordanceRepository.observeAffordances(context).collect { affordanceList = it } }
     }
 
-    var entryPointConsumed by remember { mutableStateOf(false) }
+    var entryPointConsumed by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(entryPoint, affordanceList) {
-        if (entryPointConsumed) return@LaunchedEffect
+        if (entryPointConsumed || entryPoint == EntryPoint.DEFAULT) return@LaunchedEffect
         when (entryPoint) {
             EntryPoint.WIDGETS -> {
                 showPicker = true
                 entryPointConsumed = true
+                onEntryPointConsumed?.invoke()
             }
             EntryPoint.SHORTCUTS -> {
                 if (affordanceList.isNotEmpty()) {
                     showAffordancePicker = AffordanceSlot.BOTTOM_START
                     entryPointConsumed = true
+                    onEntryPointConsumed?.invoke()
                 }
             }
             EntryPoint.CLOCK -> {
                 showClockSheet = true
                 entryPointConsumed = true
+                onEntryPointConsumed?.invoke()
             }
-            else -> {
-                entryPointConsumed = true
-            }
+            EntryPoint.DEFAULT -> {}
         }
     }
 
@@ -438,34 +447,36 @@ fun LockscreenPreview(
                 onSelect = { selected -> handleWidgetSelected(selected) },
             )
 
+            var lastAffordanceSlot by remember { mutableStateOf(AffordanceSlot.BOTTOM_START) }
+            showAffordancePicker?.let { lastAffordanceSlot = it }
             if (affordanceList.isNotEmpty()) {
-                showAffordancePicker?.let { slot ->
-                    val currentId =
-                        affordanceSelections.firstOrNull { it.slotId == slot.slotId }
-                            ?.affordanceId
+                val activeSlot = lastAffordanceSlot
+                val currentId =
+                    affordanceSelections
+                        .firstOrNull { it.slotId == activeSlot.slotId }
+                        ?.affordanceId
 
-                    AffordancePickerSheet(
-                        visible = true,
-                        currentSlot = slot,
-                        currentAffordanceId = currentId,
-                        affordances = affordanceList,
-                        onDismiss = { showAffordancePicker = null },
-                        onSelect = { selected ->
-                            coroutineScope.launch {
-                                AffordanceRepository.selectAffordance(
-                                    context,
-                                    slot.slotId,
-                                    selected.id,
-                                )
-                            }
-                        },
-                        onRemove = {
-                            coroutineScope.launch {
-                                AffordanceRepository.unselectAll(context, slot.slotId)
-                            }
-                        },
-                    )
-                }
+                AffordancePickerSheet(
+                    visible = showAffordancePicker != null,
+                    currentSlot = activeSlot,
+                    currentAffordanceId = currentId,
+                    affordances = affordanceList,
+                    onDismiss = { showAffordancePicker = null },
+                    onSelect = { selected ->
+                        coroutineScope.launch {
+                            AffordanceRepository.selectAffordance(
+                                context,
+                                activeSlot.slotId,
+                                selected.id,
+                            )
+                        }
+                    },
+                    onRemove = {
+                        coroutineScope.launch {
+                            AffordanceRepository.unselectAll(context, activeSlot.slotId)
+                        }
+                    },
+                )
             }
 
             WidgetResizeSheet(
@@ -812,13 +823,17 @@ private fun WidgetResizeSheet(
     val colors = MaterialTheme.colorScheme
     val noSpaceMsg = stringResource(R.string.no_space_for_size)
 
+    var lastTarget by remember { mutableStateOf<GridWidgetItem?>(null) }
+    if (target != null) lastTarget = target
+    val activeTarget = target ?: lastTarget
+
     CommonBottomSheet(
         visible = target != null,
         title = stringResource(R.string.resize_widget),
         heightFraction = 0.35f,
         onDismiss = onDismiss,
     ) {
-        if (target == null) return@CommonBottomSheet
+        val currentTarget = activeTarget ?: return@CommonBottomSheet
 
         val sizeRows = listOf(listOf(1 to 1, 2 to 1, 4 to 1), listOf(1 to 2, 2 to 2, 4 to 2))
 
@@ -833,17 +848,17 @@ private fun WidgetResizeSheet(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     rowSizes.forEach { (spanX, spanY) ->
-                        val isCurrent = spanX == target.spanX && spanY == target.spanY
+                        val isCurrent = spanX == currentTarget.spanX && spanY == currentTarget.spanY
                         val newPos =
                             if (isCurrent) null
                             else
                                 findAvailablePositionExcluding(
                                     widgets,
-                                    target.provider,
+                                    currentTarget.provider,
                                     spanX,
                                     spanY,
-                                    target.cellX,
-                                    target.cellY,
+                                    currentTarget.cellX,
+                                    currentTarget.cellY,
                                 )
                         val canFit = isCurrent || newPos != null
 
@@ -856,7 +871,7 @@ private fun WidgetResizeSheet(
                                             onDismiss()
                                         } else if (newPos != null) {
                                             onResize(
-                                                target.copy(
+                                                currentTarget.copy(
                                                     cellX = newPos.first,
                                                     cellY = newPos.second,
                                                     spanX = spanX,

@@ -40,6 +40,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -346,6 +347,13 @@ private fun DetailScreenContent(
         is Screen.Lockscreen -> {
             BackHandler { mainScreenViewModel.goBack() }
             val coroutineScope = rememberCoroutineScope()
+            val lockWallpaperBitmap by
+                produceState<android.graphics.Bitmap?>(null, context) {
+                    value =
+                        withContext(Dispatchers.IO) {
+                            getCurrentWallpaperBitmap(context, false)
+                        }
+                }
             val lockWallpaperPicker =
                 rememberLauncherForActivityResult(
                     contract = ActivityResultContracts.GetContent()
@@ -360,9 +368,10 @@ private fun DetailScreenContent(
             DeferredScreen {
                 LockscreenPreview(
                     isPreview = false,
-                    wallpaperBitmap = getCurrentWallpaperBitmap(context, false),
+                    wallpaperBitmap = lockWallpaperBitmap,
                     modifier = Modifier.fillMaxSize(),
                     entryPoint = screen.entryPoint,
+                    onEntryPointConsumed = { mainScreenViewModel.consumeLockscreenEntryPoint() },
                     onEditWallpaper = {
                         coroutineScope.launch {
                             val sourceUri =

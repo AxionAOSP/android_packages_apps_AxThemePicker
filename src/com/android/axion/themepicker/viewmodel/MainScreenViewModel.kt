@@ -73,6 +73,7 @@ class MainScreenViewModel : ViewModel() {
     }
 
     fun goBack() {
+        val leavingPreview = _currentScreen.value is Screen.WallpaperPreview
         _isNavigatingBack.value = true
 
         if (_screenStack.isNotEmpty()) {
@@ -81,13 +82,32 @@ class MainScreenViewModel : ViewModel() {
             _isNavigatingBack.value = false
             _currentScreen.value = Screen.Main
         }
+        if (leavingPreview && _currentScreen.value !is Screen.WallpaperPreview) {
+            pendingPreviewBitmap = null
+            pendingPreviewCropHints = emptyMap()
+        }
     }
 
     fun resetToMain() {
         _isNavigatingBack.value = false
         _currentScreen.value = Screen.Main
         _screenStack.clear()
+        pendingPreviewBitmap = null
+        pendingPreviewCropHints = emptyMap()
         Log.d("MainScreenViewModel", "reset to main!")
+    }
+
+    fun consumeLockscreenEntryPoint() {
+        val current = _currentScreen.value
+        if (current is Screen.Lockscreen && current.entryPoint != EntryPoint.DEFAULT) {
+            _currentScreen.value = current.copy(entryPoint = EntryPoint.DEFAULT)
+        }
+        for (i in _screenStack.indices) {
+            val entry = _screenStack[i]
+            if (entry is Screen.Lockscreen && entry.entryPoint != EntryPoint.DEFAULT) {
+                _screenStack[i] = entry.copy(entryPoint = EntryPoint.DEFAULT)
+            }
+        }
     }
 
     fun onOpenColorsSettings() {
