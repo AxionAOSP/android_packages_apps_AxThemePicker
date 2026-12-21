@@ -268,7 +268,7 @@
     <string name="search_widgets">Search widgets</string>
     <string name="no_results">No results</string>
     <string name="widget_bind_failed">Failed to add widget</string>
-    <string name="tap_the_preview_to_see_all_customization_options">Tap the preview to see all customization options</string>
+    <string name="tap_the_preview_to_see_all_customization_options">Appuyez sur l\'aperçu pour voir toutes les options de personnalisation</string>
     <string name="depth_effect">Depth effect</string>
     <string name="at_a_glance">At a glance</string>
     <string name="quick_access">Quick access</string>
