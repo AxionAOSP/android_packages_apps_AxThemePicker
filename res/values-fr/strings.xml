@@ -113,7 +113,7 @@
     <string name="weather_intensity_label">Intensité</string>
     <!-- Portrait Config -->
     <string name="portrait_shape_label">Forme</string>
-    <string name="portrait_color_label">Couleur d\'arrière plan</string>
+    <string name="portrait_color_label">Couleur d\'arrière-plan</string>
     <string name="portrait_shape_oval">Oval</string>
     <string name="portrait_shape_square">Carré</string>
     <string name="portrait_shape_arch">Arche</string>
