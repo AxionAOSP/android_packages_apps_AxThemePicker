@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Axion ThemePicker</string>
+    <string name="app_name">SélecThème Axion</string>
     <!-- Common Actions -->
     <string name="apply">Appliquer</string>
     <string name="applied">Appliqué</string>
@@ -19,7 +19,7 @@
     <string name="more">Plus</string>
     <string name="none">Aucun</string>
     <string name="on">Activées</string>
-    <string name="off">Désactivées</string>
+    <string name="off">Désactivé</string>
     <string name="unknown">Inconnu</string>
     <!-- Navigation Sections -->
     <!-- Navigation Tabs -->
@@ -30,7 +30,7 @@
     <string name="fonts">Polices</string>
     <string name="shortcuts">Raccourcis</string>
     <string name="widgets">Widgets</string>
-    <string name="add_widgets">Add widgets</string>
+    <string name="add_widgets">Ajouter des widgets</string>
     <!-- Wallpaper Section -->
     <string name="current_wallpaper">Fond d\'écran actuel</string>
     <string name="customize_to_match_your_style">Personnalisez pour correspondre à votre style</string>
@@ -70,65 +70,65 @@
     <string name="lock_screen_label">Écran de verrouillage</string>
     <string name="pinch_to_crop">Pincez pour recadrer</string>
     <string name="select_at_least_one">Sélectionnez au moins un élément</string>
-    <string name="set_lockscreen_wallpaper">Set lockscreen wallpaper</string>
+    <string name="set_lockscreen_wallpaper">Définir le fond d\'écran de l\'écran de verrouillage</string>
     <string name="set_wallpaper">Définir le fond d\'écran</string>
     <string name="set_wallpaper_on">Set wallpaper on</string>
-    <string name="home_lock_both">Both</string>
+    <string name="home_lock_both">Tous les deux</string>
     <string name="wallpaper_info">Informations sur le fond d\'écran</string>
-    <string name="wallpaper_fill_mode">Fill</string>
-    <string name="wallpaper_fit_mode">Fit</string>
-    <string name="wallpaper_zoom_title">Wallpaper zoom</string>
-    <string name="wallpaper_zoom_description">Zoom the wallpaper during transitions</string>
+    <string name="wallpaper_fill_mode">Remplir</string>
+    <string name="wallpaper_fit_mode">Ajuster</string>
+    <string name="wallpaper_zoom_title">Zoom du fond d\'écran</string>
+    <string name="wallpaper_zoom_description">Zoom sur le fond d\'écran lors des transitions</string>
     <!-- Effects -->
-    <string name="wallpaper_effects_title">Effects</string>
-    <string name="wallpaper_effects_description">Add visual effects to your wallpaper</string>
+    <string name="wallpaper_effects_title">Effets</string>
+    <string name="wallpaper_effects_description">Ajouter des effets visuels à votre fond d\'écran</string>
     <string name="effect_none">Aucun</string>
-    <string name="effect_none_description">No effect applied</string>
+    <string name="effect_none_description">Aucun effet appliqué</string>
     <string name="effect_atmosphere">Atmosphère</string>
     <string name="effect_atmosphere_description">Dreamy blur with dynamic color blobs</string>
     <string name="effect_glass">Verre</string>
     <string name="effect_glass_description">Ribbed glass distortion effect</string>
-    <string name="effect_preview">Effect Preview</string>
+    <string name="effect_preview">Aperçu de l\'effet</string>
     <string name="effect_apply">Appliquer l’effet</string>
     <string name="effect_applying">Application de l\'effet\u2026</string>
     <string name="effect_applied">Effet appliqué</string>
-    <string name="effect_removed">Effect removed</string>
-    <string name="effect_service_not_found">Effect service not installed</string>
+    <string name="effect_removed">Effet supprimé</string>
+    <string name="effect_service_not_found">Service d\'effet non installé</string>
     <string name="effect_apply_to">Appliquer à</string>
     <string name="effect_home_screen_only">Écran d\'accueil uniquement</string>
     <string name="effect_lock_screen_only">Écran de verrouillage uniquement</string>
     <string name="effect_home_and_lock">Écran d\'accueil &amp; écran de déverrouillage</string>
     <string name="effect_weather">Météo</string>
-    <string name="effect_weather_description">Weather-reactive animated overlay</string>
+    <string name="effect_weather_description">Superposition animée de la météo</string>
     <string name="effect_magic_portrait">Portrait magique</string>
-    <string name="effect_magic_portrait_description">Shaped frame with color background around your subject</string>
+    <string name="effect_magic_portrait_description">Cadre façonné avec fond en couleur autour de votre sujet</string>
     <!-- Weather Config -->
-    <string name="weather_type_label">Weather Type</string>
+    <string name="weather_type_label">Type de météo</string>
     <string name="weather_type_auto">Automatique</string>
-    <string name="weather_type_rain">Pluvieux</string>
-    <string name="weather_type_snow">Snow</string>
-    <string name="weather_type_fog">Fog</string>
-    <string name="weather_type_clouds">Clouds</string>
+    <string name="weather_type_rain">Pluie</string>
+    <string name="weather_type_snow">Neige</string>
+    <string name="weather_type_fog">Brume</string>
+    <string name="weather_type_clouds">Nuageux</string>
     <string name="weather_type_sun">Sun</string>
     <string name="weather_intensity_label">Intensité</string>
     <!-- Portrait Config -->
     <string name="portrait_shape_label">Forme</string>
     <string name="portrait_color_label">Couleur d\'arrière-plan</string>
-    <string name="portrait_shape_oval">Oval</string>
+    <string name="portrait_shape_oval">Ovale</string>
     <string name="portrait_shape_square">Carré</string>
     <string name="portrait_shape_arch">Arche</string>
-    <string name="portrait_shape_clover">Clover</string>
-    <string name="portrait_shape_flower">Flower</string>
+    <string name="portrait_shape_clover">Trèfle</string>
+    <string name="portrait_shape_flower">Fleur</string>
     <string name="portrait_brightness_label">Luminosité</string>
     <!-- Effect Tabs -->
     <string name="tab_shape">Forme</string>
     <string name="tab_weather">Météo</string>
     <string name="tab_atmosphere">Atmosphère</string>
-    <string name="tab_cinematic">Cinematic</string>
+    <string name="tab_cinematic">Cinématique</string>
     <string name="tab_glass">Verre</string>
-    <string name="effect_cinematic">Cinematic</string>
-    <string name="effect_cinematic_description">Depth-based 3D parallax with gyroscope tracking</string>
-    <string name="effect_remove">Remove effect</string>
+    <string name="effect_cinematic">Cinématique</string>
+    <string name="effect_cinematic_description">Effet de parallaxe 3D avec suivi par gyroscope</string>
+    <string name="effect_remove">Supprimer l\'effet</string>
     <string name="effect_preparing">Preparing photo\u2026</string>
     <string name="effect_connecting">Connecting to effect\u2026</string>
     <string name="effect_processing">Processing effect\u2026</string>
@@ -137,7 +137,7 @@
     <string name="unfolded_display">Unfolded</string>
     <string name="preview_title">Aperçu</string>
     <string name="next_button">Next</string>
-    <string name="applying_wallpaper">Applying\u2026</string>
+    <string name="applying_wallpaper">Application en cours\u2026</string>
     <!-- Style Section -->
     <string name="make_your_device_uniquely_yours">Rendez votre appareil unique en son genre</string>
     <string name="personalize">Personnaliser</string>
@@ -178,7 +178,7 @@
     <string name="theme_colors">Couleur du thème</string>
     <string name="theme_style_title">Style du thème</string>
     <string name="theme_style_desc">Définit comment les couleurs sont générées à partir de la base</string>
-    <string name="theme_style_disabled_by_fidelity">Disabled while Fidelity is on</string>
+    <string name="theme_style_disabled_by_fidelity">Désactivé lorsque Fidélité est activé</string>
     <string name="use_wallpaper_colors_title">Utiliser les couleurs du fond d\'écran</string>
     <string name="use_wallpaper_colors_desc">Extraire les couleurs de votre fond d\'écran</string>
     <string name="using_custom_color">Utiliser une couleur personnalisée</string>
@@ -215,23 +215,23 @@
     <string name="camera">Appareil photo</string>
     <string name="choose_your_time_format">Choisissez le format de l\'heure</string>
     <string name="clock">Horloge</string>
-    <string name="clock_face">Clock face</string>
+    <string name="clock_face">Cadran d\'horloge</string>
     <string name="clock_style">Style d\'horloge</string>
-    <string name="clock_face_style">Face Style</string>
-    <string name="clock_size">Clock Size</string>
+    <string name="clock_face_style">Style du cadran</string>
+    <string name="clock_size">Taille de l\'horloge</string>
     <string name="clock_size_default">Par défaut</string>
-    <string name="clock_size_large">Large</string>
-    <string name="reset_clock">Reset clock</string>
-    <string name="reset_clock_size">Reset size</string>
-    <string name="reset_clock_position">Reset position</string>
-    <string name="clock_dual_tone">Dual tone</string>
-    <string name="clock_align_left">Left</string>
-    <string name="clock_align_center">Center</string>
-    <string name="clock_align_right">Right</string>
-    <string name="clock_date_position">Date Position</string>
+    <string name="clock_size_large">Grand</string>
+    <string name="reset_clock">Réinitialiser l\'horloge</string>
+    <string name="reset_clock_size">Réinitialiser la taille</string>
+    <string name="reset_clock_position">Réinitialiser la position</string>
+    <string name="clock_dual_tone">Teinte double</string>
+    <string name="clock_align_left">Gauche</string>
+    <string name="clock_align_center">Centre</string>
+    <string name="clock_align_right">Droite</string>
+    <string name="clock_date_position">Position de la date</string>
     <string name="clock_date_above">Above</string>
     <string name="clock_date_below">Below</string>
-    <string name="clock_info_display">Info Display</string>
+    <string name="clock_info_display">Affichage des informations</string>
     <string name="clock_info_sources">Shown in Auto</string>
     <string name="clock_info_auto">Automatique</string>
     <string name="clock_info_date">Date</string>
@@ -240,7 +240,7 @@
     <string name="clock_info_alarm">Alarm</string>
     <string name="clock_info_calendar">Calendrier</string>
     <string name="clock_info_weather">Météo</string>
-    <string name="clock_color">Clock Color</string>
+    <string name="clock_color">Couleur de l\'horloge</string>
     <string name="clock_graffiti_angle">Graffiti Angle</string>
     <string name="device_controls">Device controls</string>
     <string name="do_not_disturb">Ne pas déranger</string>
