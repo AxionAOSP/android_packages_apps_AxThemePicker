@@ -113,7 +113,7 @@
     <string name="weather_intensity_label">Intensité</string>
     <!-- Portrait Config -->
     <string name="portrait_shape_label">Forme</string>
-    <string name="portrait_color_label">Couleur d\'arrière plan</string>
+    <string name="portrait_color_label">Couleur d\'arrière-plan</string>
     <string name="portrait_shape_oval">Oval</string>
     <string name="portrait_shape_square">Carré</string>
     <string name="portrait_shape_arch">Arche</string>
@@ -252,14 +252,14 @@
     <string name="lockscreen_widgets_title">Widgets de l\'écran de verrouillage</string>
     <string name="lockscreen_widgets_enabled_title">Activer les widgets de l\'écran de verrouillage</string>
     <string name="lockscreen_widgets_enabled_summary">Permettre le placement de widgets sur l\'écran de verrouillage</string>
-    <string name="mute">Mute</string>
+    <string name="mute">Silencieux</string>
     <string name="no_space_available">Pas d\'espace disponible pour plus de widgets</string>
     <string name="resize_widget">Resize Widget</string>
     <string name="no_space_for_size">No space available for this size</string>
     <string name="personalize_your_experience">Personnalisez votre expérience</string>
     <string name="pick_widgets">Pick Widgets</string>
     <string name="qr_code_scanner">Scanneur de code QR</string>
-    <string name="quick_access_to_your_favorites">Quick access to your favorites</string>
+    <string name="quick_access_to_your_favorites">Accès rapide à vos favoris</string>
     <string name="right_affordance">Right Affordance</string>
     <string name="selected_widgets">Widgets sélectionnés</string>
     <string name="selected_widgets_empty">Aucun widget sélectionné</string>
@@ -268,7 +268,7 @@
     <string name="search_widgets">Search widgets</string>
     <string name="no_results">No results</string>
     <string name="widget_bind_failed">Failed to add widget</string>
-    <string name="tap_the_preview_to_see_all_customization_options">Tap the preview to see all customization options</string>
+    <string name="tap_the_preview_to_see_all_customization_options">Appuyez sur l\'aperçu pour voir toutes les options de personnalisation</string>
     <string name="depth_effect">Depth effect</string>
     <string name="at_a_glance">At a glance</string>
     <string name="quick_access">Quick access</string>
