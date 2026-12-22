@@ -255,7 +255,7 @@
     <string name="mute">Silencieux</string>
     <string name="no_space_available">Pas d\'espace disponible pour plus de widgets</string>
     <string name="resize_widget">Resize Widget</string>
-    <string name="no_space_for_size">No space available for this size</string>
+    <string name="no_space_for_size">Pas d\'espace disponible pour cette taille</string>
     <string name="personalize_your_experience">Personnalisez votre expérience</string>
     <string name="pick_widgets">Pick Widgets</string>
     <string name="qr_code_scanner">Scanneur de code QR</string>
@@ -264,12 +264,12 @@
     <string name="selected_widgets">Widgets sélectionnés</string>
     <string name="selected_widgets_empty">Aucun widget sélectionné</string>
     <string name="selected_widgets_guide">Tap a cell to add a widget, tap a widget to remove it.</string>
-    <string name="no_widgets_available">No widgets available</string>
-    <string name="search_widgets">Search widgets</string>
-    <string name="no_results">No results</string>
-    <string name="widget_bind_failed">Failed to add widget</string>
+    <string name="no_widgets_available">Aucun widget disponible</string>
+    <string name="search_widgets">Rechercher des widgets</string>
+    <string name="no_results">Aucun résultat</string>
+    <string name="widget_bind_failed">Échec de l\'ajout du widget</string>
     <string name="tap_the_preview_to_see_all_customization_options">Appuyez sur l\'aperçu pour voir toutes les options de personnalisation</string>
-    <string name="depth_effect">Depth effect</string>
+    <string name="depth_effect">Effet de profondeur</string>
     <string name="at_a_glance">At a glance</string>
     <string name="quick_access">Quick access</string>
     <string name="time_style">Time style</string>
@@ -285,12 +285,12 @@
     <!-- WallpaperSetActivity -->
     <string name="failed_to_load_image">Échec du chargement de l\'image</string>
     <string name="no_image_provided">Aucune image fournie</string>
-    <string name="setting_wallpaper">Setting wallpaper\u2026</string>
+    <string name="setting_wallpaper">Application du fond d\'écran\u2026</string>
     <string name="shared_image">Image partagée</string>
     <string name="unable_to_load_image">Impossible de charger l\'image</string>
-    <string name="wallpaper_set_success">Wallpaper set</string>
+    <string name="wallpaper_set_success">Fond d\'écran appliqué</string>
     <!-- Content Descriptions (Accessibility) -->
     <string name="home_screen_preview">Aperçu de l\'écran d\'accueil</string>
     <string name="wallpaper_background">Arrière-plan du fond d\'écran</string>
-    <string name="loading">Loading\u2026</string>
+    <string name="loading">Chargement\u2026</string>
 </resources>
