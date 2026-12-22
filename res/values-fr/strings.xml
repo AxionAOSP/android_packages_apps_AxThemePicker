@@ -135,7 +135,7 @@
     <!-- Display preview labels -->
     <string name="folded_display">Folded</string>
     <string name="unfolded_display">Unfolded</string>
-    <string name="preview_title">Preview</string>
+    <string name="preview_title">Aperçu</string>
     <string name="next_button">Next</string>
     <string name="applying_wallpaper">Applying\u2026</string>
     <!-- Style Section -->
