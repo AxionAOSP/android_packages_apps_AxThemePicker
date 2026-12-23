@@ -36,6 +36,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -73,6 +74,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
 private val TileCorner = 20.dp
 private val TileBorder = 2.dp
@@ -103,6 +105,9 @@ fun ClockFaceSheet(
     var currentDatePosition by remember {
         mutableStateOf(ClockSettingsRepository.DATE_POSITION_ABOVE)
     }
+    var currentDateTextScale by remember {
+        mutableStateOf(ClockSettingsRepository.DATE_TEXT_SCALE_DEFAULT)
+    }
     var currentInfoDisplayMode by remember {
         mutableStateOf(ClockSettingsRepository.INFO_DISPLAY_AUTO)
     }
@@ -132,6 +137,7 @@ fun ClockFaceSheet(
             val id = readCurrentClockId(context)
             val depth = readDepthEnabled(context)
             val datePos = readDatePosition(context)
+            val dateTextScale = ClockSettingsRepository.readDateTextScale(context)
             val infoDisplayMode = ClockSettingsRepository.readInfoDisplayMode(context)
             val infoDisplaySources = ClockSettingsRepository.readInfoDisplaySources(context)
             val clockColor = readClockColor(context)
@@ -145,6 +151,7 @@ fun ClockFaceSheet(
                 currentClockId = id
                 depthEnabled = depth
                 currentDatePosition = datePos
+                currentDateTextScale = dateTextScale
                 currentInfoDisplayMode = infoDisplayMode
                 currentInfoDisplaySources = infoDisplaySources
                 currentClockColor = clockColor
@@ -177,6 +184,7 @@ fun ClockFaceSheet(
     val supportsOplusClassicFace = selectedType == AxClockType.OPLUS_CLASSIC
     val supportsOplusBigFace = selectedType == AxClockType.OPLUS_BIG
     val supportsOplusGraffitiFace = selectedType == AxClockType.OPLUS_PLAYFUL
+    // Date size is observed by the preview clock itself, so keep it out of the re-inflation key.
     val clockPreviewSettingsKey =
         "$currentDatePosition:$currentClockColor:" +
             "$currentOplusClassicFace:$currentOplusBigFace:$currentOplusBigDualTone:" +
@@ -247,6 +255,18 @@ fun ClockFaceSheet(
                 ClockSettingsRepository.SETTING_DATE_POSITION,
                 value,
             )
+        }
+    }
+
+    var dateScaleJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+
+    fun writeDateTextScale(value: Float, debounceMs: Long = 0L) {
+        onPreviewAnimationRequest()
+        currentDateTextScale = value
+        dateScaleJob?.cancel()
+        dateScaleJob = scope.launch(Dispatchers.IO) {
+            if (debounceMs > 0L) kotlinx.coroutines.delay(debounceMs)
+            ClockSettingsRepository.writeDateTextScale(context, value)
         }
     }
 
@@ -502,6 +522,27 @@ fun ClockFaceSheet(
                             ),
                         selected = currentDatePosition,
                         onSelect = { writeDatePosition(it) },
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+                SectionTitle(stringResource(R.string.clock_date_size))
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Slider(
+                        value = currentDateTextScale,
+                        onValueChange = { writeDateTextScale(it, debounceMs = 40L) },
+                        onValueChangeFinished = {
+                            writeDateTextScale(currentDateTextScale)
+                        },
+                        valueRange = ClockSettingsRepository.dateTextScaleRange,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = "${(currentDateTextScale * 100).roundToInt()}%",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
 

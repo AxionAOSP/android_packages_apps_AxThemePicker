@@ -245,6 +245,7 @@
     <string name="clock_align_center">Center</string>
     <string name="clock_align_right">Right</string>
     <string name="clock_date_position">Date Position</string>
+    <string name="clock_date_size">Date Size</string>
     <string name="clock_date_above">Above</string>
     <string name="clock_date_below">Below</string>
     <string name="clock_info_display">Info Display</string>
