@@ -229,6 +229,7 @@
     <string name="clock_align_center">Centre</string>
     <string name="clock_align_right">Droite</string>
     <string name="clock_date_position">Position de la date</string>
+    <string name="clock_date_size">Date Size</string>
     <string name="clock_date_above">Above</string>
     <string name="clock_date_below">Below</string>
     <string name="clock_info_display">Affichage des informations</string>
