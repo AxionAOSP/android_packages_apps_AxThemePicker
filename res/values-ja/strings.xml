@@ -225,6 +225,7 @@
     <string name="clock_align_center">中央</string>
     <string name="clock_align_right">右</string>
     <string name="clock_date_position">日付の位置</string>
+    <string name="clock_date_size">Date Size</string>
     <string name="clock_date_above">上</string>
     <string name="clock_date_below">下</string>
     <string name="clock_info_display">情報の表示</string>
