@@ -196,12 +196,6 @@ internal object EmptyPainter : Painter() {
 fun getCurrentWallpaperBitmap(context: Context, isHome: Boolean = true): Bitmap? {
     val wm = WallpaperManager.getInstance(context)
 
-    if (isHome && wm.wallpaperInfo != null) {
-        readEffectsWallpaperBitmap(context)?.let {
-            return it
-        }
-    }
-
     return try {
         resolveWallpaperDrawable(context, wm, isHome)?.toBitmap()
     } catch (e: Exception) {
@@ -212,12 +206,6 @@ fun getCurrentWallpaperBitmap(context: Context, isHome: Boolean = true): Bitmap?
 fun getCurrentWallpaperDrawable(context: Context, isHome: Boolean = true): Drawable? {
     val wm = WallpaperManager.getInstance(context)
 
-    if (isHome && wm.wallpaperInfo != null) {
-        readEffectsWallpaperBitmap(context)?.let {
-            return BitmapDrawable(context.resources, it)
-        }
-    }
-
     return try {
         resolveWallpaperDrawable(context, wm, isHome)
     } catch (e: Exception) {
@@ -225,11 +213,30 @@ fun getCurrentWallpaperDrawable(context: Context, isHome: Boolean = true): Drawa
     }
 }
 
+private fun resolveLiveWallpaperDrawable(context: Context, wm: WallpaperManager): Drawable? {
+    val info = wm.wallpaperInfo ?: return null
+    if (info.packageName == EFFECTS_PKG) {
+        readEffectsWallpaperBitmap(context)?.let {
+            return BitmapDrawable(context.resources, it)
+        }
+    }
+    return info.loadThumbnail(context.packageManager)
+}
+
 private fun resolveWallpaperDrawable(context: Context, wm: WallpaperManager, isHome: Boolean): Drawable? {
-    val flag = if (isHome) WallpaperManager.FLAG_SYSTEM else WallpaperManager.FLAG_LOCK
-    return wm.getDrawable(flag)
-        ?: (if (!isHome) getLockWallpaperBitmap(wm)?.let { BitmapDrawable(context.resources, it) } else null)
-        ?: wm.drawable ?: wm.getBuiltInDrawable()
+    if (isHome) {
+        resolveLiveWallpaperDrawable(context, wm)?.let { return it }
+        return wm.getDrawable(WallpaperManager.FLAG_SYSTEM)
+            ?: wm.drawable
+            ?: wm.getBuiltInDrawable()
+    }
+
+    wm.getDrawable(WallpaperManager.FLAG_LOCK)?.let { return it }
+    getLockWallpaperBitmap(wm)?.let { return BitmapDrawable(context.resources, it) }
+    resolveLiveWallpaperDrawable(context, wm)?.let { return it }
+    return wm.getDrawable(WallpaperManager.FLAG_SYSTEM)
+        ?: wm.drawable
+        ?: wm.getBuiltInDrawable()
 }
 
 private fun getLockWallpaperBitmap(wm: WallpaperManager): Bitmap? =

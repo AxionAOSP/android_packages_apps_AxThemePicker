@@ -18,11 +18,8 @@
 
 package com.android.axion.themepicker.ui.dialogs
 
-import android.app.WallpaperManager
 import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.Color as GraphicsColor
-import android.graphics.drawable.BitmapDrawable
 import android.util.Log
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.*
@@ -48,6 +45,7 @@ import androidx.compose.ui.window.Dialog
 import com.android.axion.themepicker.R
 import com.android.axion.themepicker.data.model.ThemeStyle
 import com.android.axion.themepicker.utils.colors.toArgb
+import com.android.axion.themepicker.utils.wallpaper.getCurrentWallpaperBitmap
 import kotlin.math.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -132,21 +130,8 @@ fun WallpaperColorPickerDialog(onDismiss: () -> Unit, onColorSelected: (Color) -
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
             try {
-                val wallpaperManager = WallpaperManager.getInstance(context)
-                val drawable = wallpaperManager.drawable
-                if (drawable != null) {
-                    val bmp =
-                        (drawable as? BitmapDrawable)?.bitmap
-                            ?: run {
-                                val w = drawable.intrinsicWidth.takeIf { it > 0 } ?: 1080
-                                val h = drawable.intrinsicHeight.takeIf { it > 0 } ?: 1920
-                                val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-                                val canvas = Canvas(bitmap)
-                                drawable.setBounds(0, 0, canvas.width, canvas.height)
-                                drawable.draw(canvas)
-                                bitmap
-                            }
-
+                val bmp = getCurrentWallpaperBitmap(context, true)
+                if (bmp != null) {
                     val maxDim = 1000
                     val scale =
                         if (bmp.width > maxDim || bmp.height > maxDim) {
