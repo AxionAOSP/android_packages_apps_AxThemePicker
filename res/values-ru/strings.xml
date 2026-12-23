@@ -231,6 +231,7 @@
     <string name="clock_align_center">Центр</string>
     <string name="clock_align_right">Справа</string>
     <string name="clock_date_position">Расположение даты</string>
+    <string name="clock_date_size">Date Size</string>
     <string name="clock_date_above">Сверху</string>
     <string name="clock_date_below">Снизу</string>
     <string name="clock_info_display">Отображение информации</string>
