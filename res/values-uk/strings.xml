@@ -232,7 +232,7 @@
     <string name="clock_align_center">По центру</string>
     <string name="clock_align_right">Праворуч</string>
     <string name="clock_date_position">Позиція дати</string>
-    <string name="clock_date_size">Date Size</string>
+    <string name="clock_date_size">Розмір дати</string>
     <string name="clock_date_above">Вище</string>
     <string name="clock_date_below">Нижче</string>
     <string name="clock_info_display">Показ інформації</string>
